@@ -1,0 +1,269 @@
+:root {
+    --cf-bg: #fff9ec;
+    --cf-accent: #fce8a8;
+    --cf-secondary: #d7b899;
+    --cf-primary: #8c6246;
+    --cf-primary-hover: #734f37;
+    --cf-text: #4a3427;
+}
+
+body {
+    background-color: var(--cf-bg);
+    color: var(--cf-text);
+}
+
+/* Override & Utilitas CustomFlow */
+.bg-cf-accent {
+    background-color: var(--cf-accent) !important;
+}
+
+.border-cf {
+    border-color: var(--cf-secondary) !important;
+}
+
+.badge-cf {
+    background-color: var(--cf-secondary);
+    color: var(--cf-text);
+}
+
+.btn-cf-primary {
+    background-color: var(--cf-primary);
+    border-color: var(--cf-primary);
+    color: var(--cf-bg);
+}
+
+.btn-cf-primary:hover,
+.btn-cf-primary:focus {
+    background-color: var(--cf-primary-hover);
+    border-color: var(--cf-primary-hover);
+    color: var(--cf-bg);
+}
+
+.btn-cf-outline {
+    border-color: var(--cf-secondary);
+    color: var(--cf-text);
+    background-color: transparent;
+}
+
+.btn-cf-outline:hover {
+    background-color: var(--cf-secondary);
+    color: var(--cf-text);
+}
+
+.card-cf {
+    background-color: #ffffff;
+    border: 1px solid var(--cf-secondary);
+}
+
+.card-cf-accent {
+    background-color: var(--cf-accent);
+    border: 1px solid var(--cf-secondary);
+}
+
+/* Sidebar Admin */
+.admin-sidebar {
+    background-color: var(--cf-accent);
+    border-right: 1px solid var(--cf-secondary);
+    min-height: 100vh;
+}
+
+.admin-sidebar .nav-link {
+    color: var(--cf-text);
+    border-radius: 0.5rem;
+    padding: 0.55rem 0.85rem;
+    font-weight: 500;
+}
+
+.admin-sidebar .nav-link:hover {
+    background-color: rgba(215, 184, 153, 0.45);
+}
+
+.admin-sidebar .nav-link.active {
+    background-color: var(--cf-primary);
+    color: var(--cf-bg);
+}
+
+/* Navbar Customer */
+.customer-navbar {
+    background-color: #ffffff;
+    border-bottom: 1px solid var(--cf-secondary);
+}
+
+.customer-navbar .navbar-brand {
+    color: var(--cf-primary);
+    font-weight: 800;
+    font-size: 1.3rem;
+}
+
+/* Tombol Pill */
+.btn-cf-pill {
+    border-radius: 999px;
+    padding: 0.45rem 1.2rem;
+    font-weight: 600;
+    border-width: 2px;
+}
+
+.btn-cf-outline {
+    border: 2px solid var(--cf-primary);
+    color: var(--cf-primary);
+    background-color: transparent;
+}
+
+.btn-cf-outline:hover {
+    background-color: var(--cf-primary);
+    color: #ffffff;
+}
+
+/* Hero Banner */
+.cf-hero {
+    background-color: var(--cf-accent);
+    border-radius: 20px;
+    padding: 2.25rem 1.75rem;
+}
+
+/* Search & Chip Filter */
+.cf-search {
+    border-radius: 999px;
+    border: 1px solid var(--cf-secondary);
+    padding: 0.55rem 1.1rem;
+    color: var(--cf-text);
+}
+
+.cf-chip {
+    border-radius: 999px;
+    border: 1px solid var(--cf-secondary);
+    background-color: #ffffff;
+    color: var(--cf-text);
+    padding: 0.45rem 1.1rem;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.cf-chip.active {
+    background-color: var(--cf-secondary);
+    border-color: var(--cf-secondary);
+}
+
+/* Kartu Produk */
+.cf-card {
+    background-color: #ffffff;
+    border: 1px solid #efe0cc;
+    border-radius: 16px;
+    overflow: hidden;
+}
+
+.cf-card-thumb {
+    height: 160px;
+    background-color: var(--cf-accent);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+}
+
+.cf-card-thumb img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.cf-price {
+    font-weight: 800;
+    color: var(--cf-primary);
+}
+
+/* Area Terkunci (Blur) untuk Tamu */
+.cf-lock-wrapper {
+    position: relative;
+    margin-top: 1.5rem;
+    min-height: 270px;
+}
+
+.cf-lock-blur {
+    filter: blur(6px);
+    opacity: 0.6;
+    pointer-events: none;
+    user-select: none;
+}
+
+.cf-lock-overlay {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 1rem;
+}
+
+.cf-lock-box {
+    background-color: #ffffff;
+    border: 1px solid var(--cf-secondary);
+    border-radius: 16px;
+    padding: 1.5rem;
+    max-width: 380px;
+    text-align: center;
+}
+
+.customer-navbar .nav-link.active {
+    font-weight: 700;
+    text-decoration: underline;
+}
+
+/* Halaman Auth */
+.cf-auth-wrapper {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 2rem 1rem;
+}
+
+.cf-auth-card {
+    background-color: #ffffff;
+    border: 1px solid var(--cf-secondary);
+    border-radius: 20px;
+    width: 100%;
+    max-width: 440px;
+    overflow: hidden;
+}
+
+.cf-auth-header {
+    background-color: var(--cf-accent);
+    border-bottom: 1px solid var(--cf-secondary);
+    padding: 1.5rem;
+    text-align: center;
+}
+
+.cf-auth-body {
+    padding: 1.75rem;
+}
+
+.cf-auth-card .form-control {
+    border-color: var(--cf-secondary);
+    color: var(--cf-text);
+    border-radius: 12px;
+    padding: 0.6rem 0.9rem;
+}
+
+.cf-auth-card .form-control:focus {
+    border-color: var(--cf-primary);
+    box-shadow: 0 0 0 0.2rem rgba(140, 98, 70, 0.2);
+}
+
+.cf-link {
+    color: var(--cf-primary);
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.cf-link:hover {
+    text-decoration: underline;
+}
+
+@media (max-width: 767.98px) {
+    .admin-sidebar {
+        min-height: auto;
+        border-right: none;
+        border-bottom: 1px solid var(--cf-secondary);
+    }
+}

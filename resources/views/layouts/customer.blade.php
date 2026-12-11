@@ -1,5 +1,6 @@
 <!DOCTYPE html>
 <html lang="id">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -7,6 +8,7 @@
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
     <link href="{{ asset('css/customflow.css') }}" rel="stylesheet">
 </head>
+
 <body class="d-flex flex-column min-vh-100">
 
     {{-- Navbar Customer --}}
@@ -29,14 +31,26 @@
 
                 <div class="d-flex align-items-center gap-2">
                     @auth
-                        <span class="badge badge-cf rounded-pill py-2 px-3">{{ auth()->user()->name }}</span>
-                        <form method="POST" action="{{ route('logout') }}">
-                            @csrf
-                            <button type="submit" class="btn btn-sm btn-cf-outline btn-cf-pill">Logout</button>
-                        </form>
+                    @if (auth()->user()->role === 'customer')
+                    @php
+                    $cartCount = auth()->user()->cartItems()->sum('qty');
+                    @endphp
+                    <a href="{{ route('cart.index') }}"
+                        class="btn btn-sm {{ request()->routeIs('cart.*') ? 'btn-cf-primary' : 'btn-cf-outline' }} btn-cf-pill">
+                        Keranjang
+                        @if ($cartCount > 0)
+                        <span class="badge rounded-pill bg-light text-dark ms-1">{{ $cartCount }}</span>
+                        @endif
+                    </a>
+                    @endif
+                    <span class="badge badge-cf rounded-pill py-2 px-3">{{ auth()->user()->name }}</span>
+                    <form method="POST" action="{{ route('logout') }}">
+                        @csrf
+                        <button type="submit" class="btn btn-sm btn-cf-outline btn-cf-pill">Logout</button>
+                    </form>
                     @else
-                        <a href="{{ route('login') }}" class="btn btn-sm btn-cf-outline btn-cf-pill">Masuk</a>
-                        <a href="{{ route('register') }}" class="btn btn-sm btn-cf-primary btn-cf-pill">Daftar</a>
+                    <a href="{{ route('login') }}" class="btn btn-sm btn-cf-outline btn-cf-pill">Masuk</a>
+                    <a href="{{ route('register') }}" class="btn btn-sm btn-cf-primary btn-cf-pill">Daftar</a>
                     @endauth
                 </div>
             </div>
@@ -44,22 +58,22 @@
     </nav>
 
     {{-- Konten Utama --}}
-    <main class="container py-4 flex-grow-1">
+    <main class="container py-4 grow-1">
         @if (session('success'))
-            <div class="alert card-cf-accent alert-dismissible fade show" role="alert">
-                {{ session('success') }}
-                <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
-            </div>
+        <div class="alert card-cf-accent alert-dismissible fade show" role="alert">
+            {{ session('success') }}
+            <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+        </div>
         @endif
 
         @if ($errors->any())
-            <div class="alert alert-danger">
-                <ul class="mb-0">
-                    @foreach ($errors->all() as $error)
-                        <li>{{ $error }}</li>
-                    @endforeach
-                </ul>
-            </div>
+        <div class="alert alert-danger">
+            <ul class="mb-0">
+                @foreach ($errors->all() as $error)
+                <li>{{ $error }}</li>
+                @endforeach
+            </ul>
+        </div>
         @endif
 
         @yield('content')
@@ -72,4 +86,5 @@
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
     @stack('scripts')
 </body>
+
 </html>
